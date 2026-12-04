@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Alex Morgan — Portfolio</title>
+  <meta name="description" content="Personal portfolio website showcasing selected projects, skills, and contact information." />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f2f7;
+      --text: #111827;
+      --text-muted: #5b6475;
+      --border: #e4e7ee;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-hover: #1d4ed8;
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max-w: 760px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-alt: #1b2434;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #253044;
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.14);
+      --accent-hover: #93c5fd;
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.14);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      padding: 8px 11px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-link:hover,
+    .nav-link:active {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .theme-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    /* Main Container */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5); }
+      70% { box-shadow: 0 0 0 8px rgba(5, 150, 105, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #2563eb, #8b5cf6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    h1 {
+      font-size: clamp(1.55rem, 5vw, 2.1rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    .hero-bio {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .btn {
+      min-height: 46px;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      flex: 1 1 150px;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      flex: 1 1 140px;
+    }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-tag {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects */
+    .projects-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .projects-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .project-banner {
+      height: 110px;
+      border-radius: 12px;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.02em;
+    }
+
+    .b1 { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+    .b2 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+    .b3 { background: linear-gradient(135deg, #059669, #10b981); }
+    .b4 { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+
+    .project-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      flex-grow: 1;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Skills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      font-weight: 500;
+    }
+
+    /* Timeline */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .timeline-dot {
+      width: 12px;
+      height: 12px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .timeline-role {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .timeline-meta {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .timeline-text {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .field {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.field {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      animation: slideUp 0.2s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(16px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 80;
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 8px 0 20px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot">AM</span>
+        <span>Alex Morgan</span>
+      </a>
+      <nav class="nav-actions" aria-label="Primary navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button class="theme-btn" id="themeToggle" aria-label="Toggle dark mode" title="Switch theme">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Card -->
+    <section class="card hero">
+      <div class="status-pill">
+        <span class="pulse"></span>
+        <span>Demo Portfolio • Open to Opportunities</span>
+      </div>
+
+      <div class="hero-top">
+        <div class="avatar" aria-hidden="true">AM</div>
+        <div>
+          <h1>Alex Morgan</h1>
+          <p class="subtitle">Product Designer &amp; Digital Builder</p>
+        </div>
+      </div>
+
+      <p class="hero-bio">
+        I design clean, fast, and human-friendly digital experiences that feel effortless on phones and desktops alike.
+      </p>
+
+      <div class="cta-row">
+        <a href="#work" class="btn btn-primary">Explore Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+
+      <div class="stats-grid" aria-label="Highlights">
+        <div class="stat-box">
+          <div class="stat-num">6+ yrs</div>
+          <div class="stat-label">Experience</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">24</div>
+          <div class="stat-label">Projects</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">99%</div>
+          <div class="stat-label">Mobile Ready</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Work -->
+    <section id="work">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <span class="section-tag">Tap any card</span>
+      </div>
+
+      <div class="projects-list">
+        <button class="project-card" data-title="PulseCare Mobile App" data-tag="Healthcare • Mobile UI" data-detail="A calm, mobile-first appointment and prescription tracker designed for everyday patients with large tap targets and clear reminders.">
+          <div class="project-banner b1">MOBILE APP</div>
+          <div class="project-title">PulseCare Mobile App</div>
+          <p class="project-desc">Streamlined patient check-ins, lab summaries, and medication reminders built for one-handed phone use.</p>
+          <div class="chip-row">
+            <span class="chip">UI Design</span>
+            <span class="chip">Mobile</span>
+          </div>
+        </button>
+
+        <button class="project-card" data-title="Northstar Analytics" data-tag="Web Platform • Dashboard" data-detail="A clean executive dashboard turning complex weekly metrics into quick, scannable visual cards.">
+          <div class="project-banner b2">WEB PLATFORM</div>
+          <div class="project-title">Northstar Analytics</div>
+          <p class="project-desc">High-contrast visual reporting suite focused on clarity, speed, and zero clutter.</p>
+          <div class="chip-row">
+            <span class="chip">Product</span>
+            <span class="chip">Design System</span>
+          </div>
+        </button>
+
+        <button class="project-card" data-title="Verde Habit Tracker" data-tag="Consumer • iOS &amp; Android" data-detail="Minimal daily wellness companion with gentle streaks, offline support, and dark mode.">
+          <div class="project-banner b3">WELLNESS</div>
+          <div class="project-title">Verde Habit Tracker</div>
+          <p class="project-desc">Lightweight daily routine app crafted to reduce screen fatigue and keep focus high.</p>
+          <div class="chip-row">
+            <span class="chip">Prototyping</span>
+            <span class="chip">UX</span>
+          </div>
+        </button>
+
+        <button class="project-card" data-title="Studio Kiosk Flow" data-tag="Service Design • Tablet" data-detail="Redesigned self-service check-in flow cutting average wait times in half.">
+          <div class="project-banner b4">CHECK-IN FLOW</div>
+          <div class="project-title">Studio Kiosk Flow</div>
+          <p class="project-desc">Step-by-step guided interface built for first-time visitors with accessible typography.</p>
+          <div class="chip-row">
+            <span class="chip">Accessibility</span>
+            <span class="chip">Research</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- About & Experience -->
+    <section id="about" class="card">
+      <div class="section-head">
+        <h2>About &amp; Experience</h2>
+        <span class="section-tag">Sample Bio</span>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div>
+            <div class="timeline-role">Lead Product Designer — Horizon Labs</div>
+            <div class="timeline-meta">2024 – Present • Remote</div>
+            <p class="timeline-text">Leading mobile and web design initiatives with an emphasis on simplicity and accessibility.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div>
+            <div class="timeline-role">UI/UX Designer — Brightline Studio</div>
+            <div class="timeline-meta">2021 – 2024 • Hybrid</div>
+            <p class="timeline-text">Partnered with startups to ship responsive websites, onboarding flows, and brand kits.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 22px;">
+        <h2>Focus Areas</h2>
+      </div>
+      <div class="skills-wrap">
+        <span class="skill-pill">Mobile-First Design</span>
+        <span class="skill-pill">User Research</span>
+        <span class="skill-pill">Rapid Prototyping</span>
+        <span class="skill-pill">Design Systems</span>
+        <span class="skill-pill">Accessibility</span>
+        <span class="skill-pill">Visual Storytelling</span>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="card">
+      <div class="section-head">
+        <h2>Say Hello</h2>
+        <span class="section-tag">Interactive Demo</span>
+      </div>
+      <p class="hero-bio">Have a project in mind or just want to test this form? Send a quick sample message below.</p>
+
+      <form class="contact-form" id="contactForm">
+        <input class="field" type="text" id="senderName" placeholder="Your name" required />
+        <input class="field" type="email" id="senderEmail" placeholder="Your email" required />
+        <textarea class="field" id="senderMsg" placeholder="Write a short message..." required></textarea>
+        <button class="btn btn-primary" type="submit">Send Demo Message</button>
+      </form>
+
+      <div class="quick-links">
+        <button class="mini-btn" id="copyEmailBtn" type="button">Copy Demo Email</button>
+        <a class="mini-btn" href="#top">Back to Top ↑</a>
+      </div>
+    </section>
+
+    <footer>
+      Dummy Portfolio Website • Built for mobile &amp; desktop • Hosted on GitHub Pages
+    </footer>
+  </main>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="section-tag" id="modalTag">Category</div>
+          <h3 id="modalTitle" style="font-size: 1.2rem; margin-top: 2px;">Project Title</h3>
+        </div>
+        <button class="close-btn" id="closeModal" aria-label="Close">✕</button>
+      </div>
+      <p class="hero-bio" id="modalDetail"></p>
+      <button class="btn btn-primary" id="modalOk">Got it</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const root = document.documentElement;
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("portfolio_theme");
+    if (savedTheme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️";
+    }
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = root.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("portfolio_theme", next);
+      themeToggle.textContent = next === "dark" ? "☀️" : "🌙";
+    });
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    const modal = document.getElementById("projectModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalTag = document.getElementById("modalTag");
+    const modalDetail = document.getElementById("modalDetail");
+
+    document.querySelectorAll(".project-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        modalTitle.textContent = card.dataset.title;
+        modalTag.textContent = card.dataset.tag;
+        modalDetail.textContent = card.dataset.detail;
+        modal.classList.add("open");
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    document.getElementById("closeModal").addEventListener("click", closeModal);
+    document.getElementById("modalOk").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      e.target.reset();
+      showToast(`Thanks${name ? ", " + name : ""}! Demo message sent.`);
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("alex.morgan@example.com");
+        showToast("Copied alex.morgan@example.com");
+      } catch {
+        showToast("Demo email: alex.morgan@example.com");
+      }
+    });
+  </script>
+</body>
+</html>
