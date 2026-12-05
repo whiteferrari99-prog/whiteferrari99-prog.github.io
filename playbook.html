@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Kushagra Kumar — Personal AI & Career Placement Playbook</title>
+    <style>
+        :root {
+            --primary: #0F5E6E;
+            --primary-dark: #0A3A47;
+            --accent: #14968B;
+            --accent-soft: #E6F7F5;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #1E293B;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --success: #10B981;
+            --radius: 14px;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Top Sticky Navigation & Progress */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+        }
+
+        .top-bar-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-mini {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .progress-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .progress-track {
+            width: 110px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: #FFFFFF;
+            padding: 56px 24px 64px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            right: -120px;
+            top: -120px;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4vw, 2.8rem);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 780px;
+            margin-bottom: 24px;
+        }
+
+        .strengths-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+        }
+
+        .strength-pill {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            padding: 6px 13px;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            font-weight: 500;
+        }
+
+        .snapshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .snap-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .snap-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: rgba(255, 255, 255, 0.72);
+            font-weight: 600;
+        }
+
+        .snap-val {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #FFFFFF;
+        }
+
+        /* Main Sections */
+        main {
+            padding: 40px 24px 80px;
+        }
+
+        section {
+            margin-bottom: 56px;
+            scroll-margin-top: 84px;
+        }
+
+        .section-head {
+            margin-bottom: 24px;
+            border-left: 4px solid var(--accent);
+            padding-left: 16px;
+        }
+
+        .section-kicker {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .section-head h2 {
+            font-size: 1.65rem;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            max-width: 780px;
+            font-size: 0.96rem;
+        }
+
+        /* Persona Identity Callout */
+        .persona-banner {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px 28px;
+            box-shadow: var(--shadow);
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .persona-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .north-star {
+            background: var(--accent-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+
+        .north-star h4 {
+            color: var(--primary-dark);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 6px;
+        }
+
+        .north-star p {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+        }
+
+        /* Findings Grid */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+            gap: 18px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card-badge {
+            align-self: flex-start;
+            background: var(--accent-soft);
+            color: var(--primary-dark);
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .card h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.92rem;
+            color: var(--muted);
+        }
+
+        .value-pill {
+            margin-top: auto;
+            padding: 10px 12px;
+            background: #F1F5F9;
+            border-left: 3px solid var(--accent);
+            border-radius: 6px;
+            font-size: 0.86rem;
+            color: var(--text);
+        }
+
+        /* AI Principles */
+        .principles-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            margin-bottom: 24px;
+        }
+
+        .formula-strip {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            color: #FFFFFF;
+            padding: 18px 22px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+
+        .formula-strip .f-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            opacity: 0.85;
+            font-weight: 700;
+        }
+
+        .formula-strip .f-eq {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .principles-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: 18px;
+        }
+
+        .principle-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+        }
+
+        .step-num {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: var(--primary);
+            min-width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .principle-item h4 {
+            font-size: 0.98rem;
+            margin-bottom: 4px;
+            color: var(--text);
+        }
+
+        .principle-item p {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* Prompt Cards */
+        .prompt-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 16px;
+        }
+
+        .prompt-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .prompt-cat {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--accent);
+        }
+
+        .prompt-header h4 {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin-top: 2px;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: #FFFFFF;
+            border: none;
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        .prompt-box {
+            background: #0F172A;
+            color: #E2E8F0;
+            padding: 14px 16px;
+            border-radius: 10px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            line-height: 1.55;
+            margin-bottom: 10px;
+        }
+
+        .prompt-tip {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Extra Tools */
+        .mini-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .mini-card h4 {
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 2px;
+        }
+
+        .mini-role {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .mini-card p:last-child {
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        /* Interactive Checklists */
+        .phase-block {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+            margin-bottom: 18px;
+        }
+
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .phase-pill {
+            background: var(--primary);
+            color: #FFFFFF;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 11px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .hr-pill {
+            background: var(--accent);
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #F8FAFC;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .check-item:hover {
+            border-color: var(--primary);
+            background: #FFFFFF;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            margin-top: 3px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .check-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .check-content strong {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .check-desc {
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+
+        .check-item.done {
+            opacity: 0.68;
+            background: #F0FDF4;
+            border-color: #BBF7D0;
+        }
+
+        .check-item.done strong {
+            text-decoration: line-through;
+        }
+
+        /* Interview Q&A */
+        .qa-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+
+        .qa-q {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .qa-a {
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        /* Good Thoughts Cards */
+        .thought-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--accent);
+            border-radius: var(--radius);
+            padding: 22px;
+            box-shadow: var(--shadow);
+        }
+
+        .thought-topic {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        .thought-card h4 {
+            font-size: 1.06rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+
+        .thought-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* Brotherhood Note */
+        .closing-box {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #FFFFFF;
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .closing-box h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+
+        .closing-box p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 0.98rem;
+            opacity: 0.93;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--muted);
+            font-size: 0.82rem;
+            border-top: 1px solid var(--border);
+        }
+
+        @media print {
+            .top-bar, .copy-btn { display: none !important; }
+            body { background: #FFFFFF; }
+            .card, .phase-block, .prompt-card, .thought-card { box-shadow: none; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="top-bar-inner">
+        <div class="brand-mini">
+            <span class="brand-dot"></span>
+            Dr. Kushagra Kumar — Playbook
+        </div>
+        <nav class="nav-links">
+            <a href="#persona">Persona</a>
+            <a href="#findings">Today's Value</a>
+            <a href="#ai-guide">AI Mastery</a>
+            <a href="#todos">Action To-Dos</a>
+            <a href="#hr">HR & Placement</a>
+            <a href="#thoughts">Core Wisdom</a>
+        </nav>
+        <div class="progress-wrap">
+            <span id="progress-text">0% Done</span>
+            <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+            <button class="btn-outline" onclick="window.print()">Print / PDF</button>
+            <button class="btn-outline" onclick="resetProgress()">Reset</button>
+        </div>
+    </div>
+</div>
+
+<header class="hero">
+    <div class="container">
+        <div class="hero-badge">Persona 01 • The AI-Empowered Modern Physician & Builder</div>
+        <h1>Dr. Kushagra Kumar</h1>
+        <p class="hero-subtitle">Bridging clinical excellence with zero-jargon AI automation, personal web publishing, smart systems, and future-ready medical career growth.</p>
+        <div class="strengths-row">
+            <span class="strength-pill">Medical Domain Expertise</span><span class="strength-pill">Practical Problem Solver</span><span class="strength-pill">Zero-Code AI Delegator</span><span class="strength-pill">Family & Care-First Mindset</span><span class="strength-pill">Curious Systems Thinker</span>
+        </div>
+        <div class="snapshot-grid">
+            
+        <div class="snap-box">
+            <span class="snap-label">Primary Identity</span>
+            <span class="snap-val">Doctor & Modern AI User</span>
+        </div>
+        
+        <div class="snap-box">
+            <span class="snap-label">AI Environment</span>
+            <span class="snap-val">Antigravity (AGY) + Gemini Pro</span>
+        </div>
+        
+        <div class="snap-box">
+            <span class="snap-label">Portfolio Site</span>
+            <span class="snap-val">whiteferrari99-prog.github.io</span>
+        </div>
+        
+        <div class="snap-box">
+            <span class="snap-label">Hardware Discovery</span>
+            <span class="snap-val">2 RAM Slots (Upgradeable to 32GB)</span>
+        </div>
+        
+        </div>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- PERSONA OVERVIEW -->
+    <section id="persona">
+        <div class="section-head">
+            <div class="section-kicker">Your Personalized Profile</div>
+            <h2>Persona Identity: The AI-Empowered Modern Physician & Smart Builder</h2>
+            <p>Crafted directly from today's deep-dive mentorship session to turn your unique strengths into unstoppable career momentum.</p>
+        </div>
+        <div class="persona-banner">
+            <div>
+                <p style="margin-bottom: 12px; font-size: 0.98rem;">You don't need to be a software engineer to command world-class technology. Today proved a breakthrough truth: as a doctor with sharp real-world judgment, you can direct AI in plain English (or Hindi/voice) to fix systems, build custom apps, launch your own website, and organize your academic and clinical knowledge effortlessly.</p>
+                <p style="color: var(--muted); font-size: 0.94rem;">With your Gemini Pro quota (nearly 95%+ still open for huge projects!) and Antigravity properly personalized to your style, you now have a 24/7 technical assistant that handles complex steps autonomously and walks you gently through anything that needs your hands.</p>
+            </div>
+            <div class="north-star">
+                <h4>Your Placement & Career North Star</h4>
+                <p>Combine trusted medical expertise with AI fluency—standing out for clinical placements, fellowships, digital health opportunities, or building your own medical education & productivity tools without writing code.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TODAY'S FINDINGS & VALUE -->
+    <section id="findings">
+        <div class="section-head">
+            <div class="section-kicker">Session Recap & Discoveries</div>
+            <h2>Today's Findings & Value Unlocked</h2>
+            <p>Everything we configured, diagnosed, learned, and launched together today—organized so you never lose a single insight.</p>
+        </div>
+        <div class="grid-2">
+            
+        <div class="card finding-card">
+            <div class="card-badge">AI Personalization</div>
+            <h3>Global Memory Configured for a Doctor</h3>
+            <p>You set permanent global rules inside Antigravity telling the AI: you are a doctor, prefer short and simple jargon-free replies, want the AI to execute maximum work autonomously, and need clear step-by-step hand-holding for any manual step.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> Every future chat starts instantly tailored to your background—no more overwhelming technical walls of text.</div>
+        </div>
+        
+        <div class="card finding-card">
+            <div class="card-badge">System Optimization</div>
+            <h3>Autonomous Laptop Health Check & RAM Discovery</h3>
+            <p>With Turbo/Auto tool permissions enabled, AI audited your Windows laptop, closed unnecessary background processes, disabled non-essential startup apps (like Edge background mode, Widgets, Discord auto-start) while safely preserving Realtek Audio, cleaned temporary caches, and discovered your laptop has 2 removable RAM slots supporting up to 32GB.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> Immediate speed boost today, plus a clear, affordable hardware upgrade path (adding an 8GB or 16GB RAM stick).</div>
+        </div>
+        
+        <div class="card finding-card">
+            <div class="card-badge">Workspace Hygiene</div>
+            <h3>Clean Project Folders & Token Smarts</h3>
+            <p>You learned the core rule of professional AI usage: create a dedicated folder/workspace for every distinct task (Router Setup, Clean Laptop, Academics, Portfolio Website) instead of mixing everything into one long chat.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> Sharper AI answers, cleaner files, and dramatic token savings—your weekly quota stays fresh and abundant.</div>
+        </div>
+        
+        <div class="card finding-card">
+            <div class="card-badge">Home Networking</div>
+            <h3>Unified 3-Router Home Wi-Fi Blueprint</h3>
+            <p>You mapped out your 3 home routers (Main AirFiber + secondary routers) and learned the screenshot-guided AI method: log in to the router dashboard, share screenshots of settings with AI, and let it guide you step-by-step to unify SSIDs and passwords for seamless room-to-room switching.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> No more manual Wi-Fi reconnecting on iPhones and laptops across rooms—plus a repeatable trick for fixing any device with screenshots.</div>
+        </div>
+        
+        <div class="card finding-card">
+            <div class="card-badge">App Auditing</div>
+            <h3>Running & Improving Real Apps Locally (Language App)</h3>
+            <p>You launched and tested an interactive AI language-learning app locally (localhost:8081) supporting Russian, Hindi, and English with gamified vocabulary and offline voice potential—and saw how describing an issue lets AI fix and improve the software itself.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> Proof that you can build custom medical study tools, flashcards, or patient-guide apps tailored to your exact needs.</div>
+        </div>
+        
+        <div class="card finding-card">
+            <div class="card-badge">Web Presence & Academics</div>
+            <h3>GitHub Pages Portfolio & Academic Hub</h3>
+            <p>You created your public GitHub repository (whiteferrari99-prog.github.io) to host your own live website for free, learned how to replace paid trackers with custom HTML pages, and planned an 'Academics' folder to store study files and clinical materials for AI-assisted review.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> A permanent, professional online identity plus a private AI study companion built on your own medical notes.</div>
+        </div>
+        
+        <div class="card finding-card">
+            <div class="card-badge">Smart Infrastructure</div>
+            <h3>Spare-Device Home Server & Local Marketing Insight</h3>
+            <p>Explored turning a spare Android phone or router into a private India home server/VPN, troubleshooting audio cleanly, and discussed a high-ROI traditional business lesson: placing 4 clear, high-visibility boards/posters near key markets pays for itself many times over.</p>
+            <div class="value-pill"><strong>Value Unlocked:</strong> Practical systems thinking that upgrades both your tech life and family ventures.</div>
+        </div>
+        
+        </div>
+    </section>
+
+    <!-- AI MASTERY & AI AS A HELPING USER -->
+    <section id="ai-guide">
+        <div class="section-head">
+            <div class="section-kicker">Extra Value: Modern AI Fluency</div>
+            <h2>How to Use AI & Make AI Your "Helping User"</h2>
+            <p>Most people treat AI like a basic search bar. Today you learned the real secret: treating AI as an autonomous co-worker who understands your profile, works inside clean folders, and does the heavy lifting with you.</p>
+        </div>
+
+        <div class="principles-box">
+            <div class="formula-strip">
+                <div class="f-label">The Golden Prompt Formula</div>
+                <div class="f-eq">Context (Who I am) + Exact Goal + Constraints (Simple / Zero-Cost / Safe) + "Ask me clarifying questions first, then execute."</div>
+            </div>
+            <div class="principles-list">
+                
+        <div class="principle-item">
+            <div class="step-num">01</div>
+            <div>
+                <h4>Delegate First, Micro-Manage Never</h4>
+                <p>Always ask: 'Can you check/do this yourself first, and tell me in 3 short bullets what only I need to click?' Let AI do 85% of the heavy lifting.</p>
+            </div>
+        </div>
+        
+        <div class="principle-item">
+            <div class="step-num">02</div>
+            <div>
+                <h4>Use Screenshots as Your Superpower</h4>
+                <p>Stuck on a router page, error popup, or software menu? Never guess or type long descriptions—take a screenshot, paste it in, and ask: 'What should I click next?'</p>
+            </div>
+        </div>
+        
+        <div class="principle-item">
+            <div class="step-num">03</div>
+            <div>
+                <h4>One Goal = One Clean Folder</h4>
+                <p>Keep separate workspaces for Academics, Personal Website, Home Tech, and Clinical Ideas. Clean context makes AI 3x smarter and saves tokens.</p>
+            </div>
+        </div>
+        
+        <div class="principle-item">
+            <div class="step-num">04</div>
+            <div>
+                <h4>Speak Naturally via Voice Mode</h4>
+                <p>Use the voice button in English or Hindi whenever typing feels slow. Talk to AI like a helpful junior colleague sitting beside you.</p>
+            </div>
+        </div>
+        
+        <div class="principle-item">
+            <div class="step-num">05</div>
+            <div>
+                <h4>Ask for 'Safe Options Only' Before Changes</h4>
+                <p>Whenever modifying laptop settings, files, or medical drafts, ask AI to label choices as 'Zero-Downside Safe Actions' vs. 'Optional Changes' before confirming.</p>
+            </div>
+        </div>
+        
+        <div class="principle-item">
+            <div class="step-num">06</div>
+            <div>
+                <h4>Verify Critical Clinical Facts Always</h4>
+                <p>AI is a phenomenal study, structuring, and workflow co-pilot—always cross-verify medical guidelines, drug dosages, and clinical decisions against authoritative medical references.</p>
+            </div>
+        </div>
+        
+            </div>
+        </div>
+
+        <h3 style="font-size: 1.25rem; margin: 28px 0 14px; color: var(--text);">Ready-to-Use Power Prompts (Tailored for You)</h3>
+        
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <div>
+                    <span class="prompt-cat">Personal Portfolio Website</span>
+                    <h4>Polish & Launch My Medical Professional Website</h4>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('prompt-kushagra-1', this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-box" id="prompt-kushagra-1">Based on my global profile as a doctor, design a clean, warm, trustworthy single-page personal portfolio website for GitHub Pages (whiteferrari99-prog.github.io). Include sections for: About Me, Medical Education & Clinical Interests, Key Achievements/Publications, Patient Education Articles, and Professional Contact. Keep the design modern, mobile-friendly, and calming teal/white. Ask me 5 quick questions first to collect my real details before writing the final code.</pre>
+            <p class="prompt-tip"><strong>Why this works:</strong> Having AI ask 5 targeted questions ensures your live website uses your authentic credentials instead of generic placeholders.</p>
+        </div>
+        
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <div>
+                    <span class="prompt-cat">Medical Academics & Exam Prep</span>
+                    <h4>Turn My Academics Folder into an Active Recall Tutor</h4>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('prompt-kushagra-2', this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-box" id="prompt-kushagra-2">Look inside my 'Academics' folder and list all the study notes and PDFs you find. Act as a concise senior medical mentor: create a 7-day high-yield revision plan, generate 10 clinical vignette multiple-choice questions per topic with crisp explanations, and highlight commonly confused differentiators in a simple comparison table.</pre>
+            <p class="prompt-tip"><strong>Why this works:</strong> Turns passive reading into active clinical recall using your own exact study materials.</p>
+        </div>
+        
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <div>
+                    <span class="prompt-cat">No-Code Custom Tool</span>
+                    <h4>Build a Clean Personal Planner & Habit Dashboard (HTML)</h4>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('prompt-kushagra-3', this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-box" id="prompt-kushagra-3">Create a single offline HTML file called 'daily_dashboard.html' that works on both my laptop and phone browser. Include: (1) Today's top 3 priorities, (2) Study & clinical reading timer, (3) Family & health reminders tracker, and (4) Weekly reflection notes. Save everything automatically in browser localStorage so I never need Notion or a paid subscription.</pre>
+            <p class="prompt-tip"><strong>Why this works:</strong> Applies today's lesson directly—build lightweight, custom tools you fully own for $0.</p>
+        </div>
+        
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <div>
+                    <span class="prompt-cat">Tech Troubleshooting</span>
+                    <h4>Safe Step-by-Step Fix for Any Laptop or Wi-Fi Issue</h4>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('prompt-kushagra-4', this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-box" id="prompt-kushagra-4">I am sharing a screenshot of my current screen/settings. Remember I am a doctor and prefer short, simple instructions. First diagnose the root cause in 2 lines. Then tell me: (A) What you can fix automatically right now with zero risk to my personal files, and (B) The exact 3 manual clicks I need to do.</pre>
+            <p class="prompt-tip"><strong>Why this works:</strong> Prevents confusion, protects personal data, and gets technical headaches solved in minutes.</p>
+        </div>
+        
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <div>
+                    <span class="prompt-cat">Career & Placement Prep</span>
+                    <h4>Tailor My Medical CV & Interview Pitch</h4>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('prompt-kushagra-5', this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-box" id="prompt-kushagra-5">Here is my current CV and the role/fellowship/hospital placement I am applying to: [PASTE DETAILS]. Rewrite my profile summary and clinical experience bullet points to sound crisp, evidence-driven, and impact-focused. Then run a 5-question mock interview with me—ask one question at a time and give kind, honest feedback after each answer.</pre>
+            <p class="prompt-tip"><strong>Why this works:</strong> Prepares you to articulate both clinical empathy and modern efficiency during real interviews.</p>
+        </div>
+        
+        <div class="prompt-card">
+            <div class="prompt-header">
+                <div>
+                    <span class="prompt-cat">Medical Content & Education</span>
+                    <h4>Create Clear Patient-Friendly Educational Content</h4>
+                </div>
+                <button class="copy-btn" onclick="copyPrompt('prompt-kushagra-6', this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-box" id="prompt-kushagra-6">Help me draft a simple, accurate, myth-busting 60-second educational script on [MEDICAL TOPIC] in warm everyday Hindi-English (Hinglish) or clear English for patients and families. Structure it as: Hook (common myth) -> Simple Medical Truth -> 3 Practical Everyday Tips -> When to See a Doctor.</pre>
+            <p class="prompt-tip"><strong>Why this works:</strong> Builds public authority and communication mastery—a huge asset for modern doctors and digital health careers.</p>
+        </div>
+        
+
+        <h3 style="font-size: 1.25rem; margin: 32px 0 14px; color: var(--text);">Bonus AI Toolkit & Next-Level Leverage</h3>
+        <div class="grid-3">
+            
+        <div class="mini-card">
+            <h4>Google NotebookLM</h4>
+            <p class="mini-role">Audio & Study Companion</p>
+            <p>Upload medical textbooks, guidelines, or PDFs—it generates grounded Q&A, study guides, and podcast-style audio summaries you can listen to while commuting.</p>
+        </div>
+        
+        <div class="mini-card">
+            <h4>GitHub Pages (Free Hosting)</h4>
+            <p class="mini-role">Permanent Professional Brand</p>
+            <p>Host your CV website, medical articles, or custom HTML calculators for $0 forever at whiteferrari99-prog.github.io.</p>
+        </div>
+        
+        <div class="mini-card">
+            <h4>Voice-to-Structured-Notes</h4>
+            <p class="mini-role">Zero-Friction Documentation</p>
+            <p>Use AI voice input to dictate daily learnings, conference takeaways, or case reflections (always anonymized—never put private patient identifiers into public tools).</p>
+        </div>
+        
+        <div class="mini-card">
+            <h4>RAM Upgrade (8GB -> 16GB+)</h4>
+            <p class="mini-role">Hardware Multiplier</p>
+            <p>Your laptop has an open removable RAM slot supporting up to 32GB. Adding a matching 8GB or 16GB DDR stick will make multitasking and AI tools fly.</p>
+        </div>
+        
+        <div class="mini-card">
+            <h4>Custom Local HTML Tools</h4>
+            <p class="mini-role">Replace Paid Subscriptions</p>
+            <p>Need a medication schedule chart, expense log, or study tracker? Ask Antigravity to build a single clean HTML file instead of fighting bloated apps.</p>
+        </div>
+        
+        <div class="mini-card">
+            <h4>Medical Research Assistant</h4>
+            <p class="mini-role">Literature Synthesis</p>
+            <p>Paste abstracts from PubMed papers and ask AI to compare methodology, sample sizes, limitations, and clinical takeaways in a clean table.</p>
+        </div>
+        
+        </div>
+    </section>
+
+    <!-- ACTIONABLE TO-DO ROADMAP -->
+    <section id="todos">
+        <div class="section-head">
+            <div class="section-kicker">Execution Blueprint</div>
+            <h2>Your Step-by-Step Action To-Dos</h2>
+            <p>Check off each step as you complete it—your browser automatically saves your progress right here on this page.</p>
+        </div>
+        
+        <div class="phase-block">
+            <div class="phase-header">
+                <span class="phase-pill">Next 48 Hours</span>
+                <h3>Lock In Today's Wins</h3>
+            </div>
+            <div class="checklist">
+                
+            <label class="check-item" for="kushagra-tech-1">
+                <input type="checkbox" id="kushagra-tech-1" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Complete & Verify Your GitHub Pages Website</strong>
+                    <span class="check-desc">Finish the first live version of whiteferrari99-prog.github.io (ensure the repo is Public) and open it on your phone to celebrate going live!</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-2">
+                <input type="checkbox" id="kushagra-tech-2" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Create Your 'Academics' Folder in Antigravity</strong>
+                    <span class="check-desc">Organize your medical notes, PDFs, exam syllabi, and reference files inside one clean workspace folder so AI can help you study smarter.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-3">
+                <input type="checkbox" id="kushagra-tech-3" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Finalize Laptop Cleanup & Speaker Check</strong>
+                    <span class="check-desc">Restart your laptop after today's startup-app optimization, verify Fast Startup settings, and ask AI for the exact matching RAM stick spec for your model.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-4">
+                <input type="checkbox" id="kushagra-tech-4" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Connect Ethernet / Screenshot Routers for Unified Wi-Fi</strong>
+                    <span class="check-desc">Once you have the LAN cable and admin details from your ISP/technician, share router screenshots with AI to unify all 3 routers into one seamless home network.</span>
+                </span>
+            </label>
+            
+            </div>
+        </div>
+        
+        <div class="phase-block">
+            <div class="phase-header">
+                <span class="phase-pill">Days 3 – 7</span>
+                <h3>Build Real Momentum & Habits</h3>
+            </div>
+            <div class="checklist">
+                
+            <label class="check-item" for="kushagra-tech-5">
+                <input type="checkbox" id="kushagra-tech-5" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Test the Home VPN / Spare Device Setup</strong>
+                    <span class="check-desc">Check the exact model & Android version of the spare home phone (once charged) or spare router and run a guided test with AI.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-6">
+                <input type="checkbox" id="kushagra-tech-6" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Build One Personal Utility Tool with AI</strong>
+                    <span class="check-desc">Ask Antigravity to create one useful offline HTML tool you actually need (e.g., Medical Revision Tracker, Family Medicine Schedule, or Personal Goals Dashboard).</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-7">
+                <input type="checkbox" id="kushagra-tech-7" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Practice the '15-Minute AI Co-Pilot' Routine</strong>
+                    <span class="check-desc">Spend 15 focused minutes daily using AI for study revision, drafting notes, or learning a new clinical workflow—watch your confidence compound.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-8">
+                <input type="checkbox" id="kushagra-tech-8" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Draft 4 High-Visibility Marketing Boards (Family Venture)</strong>
+                    <span class="check-desc">Use AI to design crisp, bold, readable text & layout concepts for 4 strategic local display boards with clear contact details and visuals.</span>
+                </span>
+            </label>
+            
+            </div>
+        </div>
+        
+        <div class="phase-block">
+            <div class="phase-header">
+                <span class="phase-pill">Days 8 – 30</span>
+                <h3>Career & Portfolio Elevation</h3>
+            </div>
+            <div class="checklist">
+                
+            <label class="check-item" for="kushagra-tech-9">
+                <input type="checkbox" id="kushagra-tech-9" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Upgrade Laptop RAM (If Budget Fits)</strong>
+                    <span class="check-desc">Add a compatible 8GB or 16GB RAM module so your laptop stays fast for years of clinical research, telehealth, and AI workflows.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-10">
+                <input type="checkbox" id="kushagra-tech-10" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Publish 2–3 Medical Insights or Case Takeaways</strong>
+                    <span class="check-desc">Add short, clear, ethically anonymized medical explainers or study summaries to your website and LinkedIn profile.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-tech-11">
+                <input type="checkbox" id="kushagra-tech-11" class="track-cb" data-group="tech" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Support the Brotherhood Loop</strong>
+                    <span class="check-desc">Spend 10 minutes a day staying accountable with your brothers—share wins, help with job applications/reviews, and keep everyone moving forward.</span>
+                </span>
+            </label>
+            
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- HR & PLACEMENT TO-DOS -->
+    <section id="hr">
+        <div class="section-head">
+            <div class="section-kicker">Career & Placement Accelerator</div>
+            <h2>HR To-Dos & Interview Readiness</h2>
+            <p>Great skills deserve great opportunities. Use this HR and placement checklist to present your work clearly, pass recruiter screens, and stand out as an AI-ready professional.</p>
+        </div>
+        
+        <div class="phase-block">
+            <div class="phase-header">
+                <span class="phase-pill hr-pill">Profile & Brand</span>
+                <h3>CV, LinkedIn & Digital Presence</h3>
+            </div>
+            <div class="checklist">
+                
+            <label class="check-item" for="kushagra-hr-1">
+                <input type="checkbox" id="kushagra-hr-1" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Craft a Clean, 1–2 Page Modern Medical CV</strong>
+                    <span class="check-desc">Highlight degrees, clinical rotations/internships, procedures assisted, certifications, research/audits, and tech/AI workflow fluency cleanly without clutter.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-hr-2">
+                <input type="checkbox" id="kushagra-hr-2" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Update LinkedIn with a Professional Headline & Photo</strong>
+                    <span class="check-desc">Example headline: 'Medical Doctor | Clinical Care, Preventive Medicine & Digital Health Enthusiast' + add your live GitHub Pages portfolio link.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-hr-3">
+                <input type="checkbox" id="kushagra-hr-3" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Create a 'Clinical & Tech Highlights' One-Pager</strong>
+                    <span class="check-desc">Showcase your ability to use modern AI tools for literature review, patient education, and structured clinical organization—hospitals and health-tech firms love tech-literate doctors.</span>
+                </span>
+            </label>
+            
+            </div>
+        </div>
+        
+        <div class="phase-block">
+            <div class="phase-header">
+                <span class="phase-pill hr-pill">Interview & Outreach</span>
+                <h3>Placements, Residencies & Health-Tech Readiness</h3>
+            </div>
+            <div class="checklist">
+                
+            <label class="check-item" for="kushagra-hr-4">
+                <input type="checkbox" id="kushagra-hr-4" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Prepare 5 STAR Stories from Clinical & Life Experience</strong>
+                    <span class="check-desc">Situation, Task, Action, Result—cover handling pressure, compassionate patient communication, teamwork, quick learning, and solving a tricky problem.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-hr-5">
+                <input type="checkbox" id="kushagra-hr-5" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Practice 2 AI-Powered Mock Interviews</strong>
+                    <span class="check-desc">Use the Interview Prompt above to rehearse both clinical/situational questions and HR questions ('Tell me about yourself', 'Why this hospital/program?').</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-hr-6">
+                <input type="checkbox" id="kushagra-hr-6" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Map Out Top 15 Target Hospitals, Fellowships, or Health-Tech Roles</strong>
+                    <span class="check-desc">Track deadlines, required exams/credentials, alumni contacts, and application status in a clean HTML tracker you build with AI.</span>
+                </span>
+            </label>
+            
+            <label class="check-item" for="kushagra-hr-7">
+                <input type="checkbox" id="kushagra-hr-7" class="track-cb" data-group="hr" onchange="saveProgress()">
+                <span class="check-content">
+                    <strong>Follow Up Professionally After Every Conversation</strong>
+                    <span class="check-desc">Send a concise, warm thank-you email within 24 hours reiterating one specific takeaway from the interview.</span>
+                </span>
+            </label>
+            
+            </div>
+        </div>
+        
+
+        <h3 style="font-size: 1.25rem; margin: 28px 0 14px; color: var(--text);">High-Impact HR & Interview Questions (With Winning Frameworks)</h3>
+        
+        <div class="qa-card">
+            <div class="qa-q">Q: Tell me about yourself and what sets you apart as a doctor.</div>
+            <div class="qa-a"><strong>Winning Approach:</strong> Anchor in 3 crisp pillars: (1) Your clinical foundation and genuine care for patients, (2) Your structured, calm approach to solving problems under pressure, and (3) Your proactive adoption of modern technology and AI tools to stay sharp on medical literature and deliver better, clearer patient education.</div>
+        </div>
+        
+        <div class="qa-card">
+            <div class="qa-q">Q: How do you see AI fitting into modern healthcare?</div>
+            <div class="qa-a"><strong>Winning Approach:</strong> Show balanced, mature judgment: 'AI never replaces clinical empathy or a physician's accountability—it removes administrative friction, speeds up literature synthesis, and helps communicate complex health guidance simply to patients, giving doctors more human time at the bedside.'</div>
+        </div>
+        
+        <div class="qa-card">
+            <div class="qa-q">Q: Describe a time you had to learn something completely unfamiliar quickly.</div>
+            <div class="qa-a"><strong>Winning Approach:</strong> You now have a real, vivid story! Explain how you went from non-technical to setting up an AI workspace, diagnosing system performance, and deploying your own personal website—proving high adaptability and ownership.</div>
+        </div>
+        
+        <div class="qa-card">
+            <div class="qa-q">Q: Where do you see your medical career in the next 3–5 years?</div>
+            <div class="qa-a"><strong>Winning Approach:</strong> Connect clinical depth with leadership: mastering your chosen specialty/clinical practice, contributing to evidence-based care, and mentoring peers or leveraging digital health tools to expand patient impact.</div>
+        </div>
+        
+    </section>
+
+    <!-- GOOD THOUGHTS & BASICS -->
+    <section id="thoughts">
+        <div class="section-head">
+            <div class="section-kicker">Foundational Basics & Guiding Thoughts</div>
+            <h2>Good Thoughts for the Journey Ahead</h2>
+            <p>Timeless principles and warm reminders for every key theme we explored today—for your career, your daily habits, and the next generation watching you grow.</p>
+        </div>
+        <div class="grid-3">
+            
+        <div class="thought-card">
+            <div class="thought-topic">On Being Non-Technical with AI</div>
+            <h4>Clarity Beats Coding</h4>
+            <p>You don't need to memorize programming syntax to build remarkable things anymore. Clear thinking, knowing what problem matters, and asking crisp questions—skills doctors train for every day—are now the highest-value tech superpowers.</p>
+        </div>
+        
+        <div class="thought-card">
+            <div class="thought-topic">On Systems & Organization</div>
+            <h4>Clean Folders Create a Calm Mind</h4>
+            <p>Whether it's a home Wi-Fi network, startup apps on a laptop, or medical notes in an Academics folder, a little intentional organization upfront removes hundreds of tiny daily frustrations.</p>
+        </div>
+        
+        <div class="thought-card">
+            <div class="thought-topic">On Patience & Compounding</div>
+            <h4>15 Focused Minutes Beats 5 Overwhelmed Hours</h4>
+            <p>Don't try to master everything in one night. Pick one small real problem each day, solve it with your AI co-pilot, and let steady curiosity build unstoppable mastery.</p>
+        </div>
+        
+        <div class="thought-card">
+            <div class="thought-topic">On Visibility & Value</div>
+            <h4>Good Work Deserves to Be Seen</h4>
+            <p>Just as a great business needs visible signage so people can find it, a dedicated doctor benefits from a clean, dignified online presence. Share your knowledge generously and clearly.</p>
+        </div>
+        
+        <div class="thought-card">
+            <div class="thought-topic">For the Little Ones & Next Generation</div>
+            <h4>Raising Fearless, Curious Builders (For Veda & Beyond)</h4>
+            <p>Today we smiled thinking about how even little Veda could soon speak to AI and bring ideas to life. The greatest gift we give our babies is not just technology—it's modeling warmth, curiosity, ethics, and the confidence that they can learn anything.</p>
+        </div>
+        
+        <div class="thought-card">
+            <div class="thought-topic">On Family & Brotherhood</div>
+            <h4>Rising Together Multiplies Everyone's Strength</h4>
+            <p>Taking care of family while pushing yourself to grow is a rare strength. Keep leaning on your brothers, sharing what works, and celebrating each other's milestones.</p>
+        </div>
+        
+        </div>
+    </section>
+
+    <div class="closing-box">
+        <h3>You've Already Crossed the Hardest Bridge, Dr. Kushagra!</h3>
+        <p>Going from 'I'm not technical' to diagnosing your laptop, organizing clean AI workspaces, testing apps, and launching your own GitHub Pages site in a single day is huge. Stay curious, keep it simple, protect your peace, and watch how far this opens doors for your medical career and family.</p>
+    </div>
+
+</main>
+
+<footer>
+    Crafted from Today's Mentorship Session &bull; Interactive Offline Playbook for Dr. Kushagra Kumar &bull; Open anytime in your browser to track progress & copy prompts.
+</footer>
+
+<script>
+    const STORAGE_KEY = "playbook_progress_kushagra_v1";
+
+    function loadProgress() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+            document.querySelectorAll('.track-cb').forEach(cb => {
+                if (saved[cb.id]) {
+                    cb.checked = true;
+                    cb.closest('.check-item').classList.add('done');
+                }
+            });
+        } catch (e) {}
+        updateProgressBar();
+    }
+
+    function saveProgress() {
+        const state = {};
+        document.querySelectorAll('.track-cb').forEach(cb => {
+            state[cb.id] = cb.checked;
+            if (cb.checked) {
+                cb.closest('.check-item').classList.add('done');
+            } else {
+                cb.closest('.check-item').classList.remove('done');
+            }
+        });
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+        updateProgressBar();
+    }
+
+    function updateProgressBar() {
+        const all = document.querySelectorAll('.track-cb');
+        const checked = document.querySelectorAll('.track-cb:checked');
+        const pct = all.length ? Math.round((checked.length / all.length) * 100) : 0;
+        document.getElementById('progress-fill').style.width = pct + '%';
+        document.getElementById('progress-text').textContent = pct + '% Done (' + checked.length + '/' + all.length + ')';
+    }
+
+    function resetProgress() {
+        if (!confirm("Reset all checked items on this page?")) return;
+        document.querySelectorAll('.track-cb').forEach(cb => {
+            cb.checked = false;
+            cb.closest('.check-item').classList.remove('done');
+        });
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updateProgressBar();
+    }
+
+    function copyPrompt(id, btn) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.innerText;
+            btn.innerText = "Copied!";
+            btn.classList.add("copied");
+            setTimeout(() => {
+                btn.innerText = orig;
+                btn.classList.remove("copied");
+            }, 1800);
+        }).catch(() => {
+            const range = document.createRange();
+            range.selectNodeContents(document.getElementById(id));
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+            document.execCommand('copy');
+            sel.removeAllRanges();
+            btn.innerText = "Copied!";
+            setTimeout(() => btn.innerText = "Copy Prompt", 1800);
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', loadProgress);
+</script>
+
+</body>
+</html>
